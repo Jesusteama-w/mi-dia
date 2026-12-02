@@ -6,7 +6,7 @@ export default {
     const hour = d.getHours(), greet = hour < 12 ? 'Buen día' : hour < 19 ? 'Buenas tardes' : 'Buenas noches';
     const cells = ui.monthCells(d.getFullYear(), d.getMonth()), today = ui.iso(d);
     const evDays = new Set(s.events.map(e => e.date));
-    const alarms = [...s.alarms].filter(a => a.on).sort((a, b) => ui.toMin(a.time) - ui.toMin(b.time));
+    const alarms = [...s.alarms].filter(a => a.on && ui.esDeHoy(a)).sort((a, b) => ui.toMin(a.time) - ui.toMin(b.time));
     const tmr = ui.iso(ui.addDays(d, 1)), tmrEv = s.events.filter(e => e.date === tmr);
     const pend = s.notes.filter(n => !n.done).slice(0, 3);
 

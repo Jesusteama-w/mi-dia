@@ -87,6 +87,9 @@ export async function logoSvg({ icon = false } = {}) {
 }
 
 // ---------- categorías nuevas con un botón ----------
+/** ¿La alarma corresponde a hoy? Sin fecha suena todos los días; con fecha, solo ese día. */
+export const esDeHoy = a => !a.date || a.date === iso(new Date());
+
 export const PALETA = ['#c4862a', '#5b5346', '#7a6a55', '#8d988d', '#b9a98a', '#4f4a40', '#a35f2a', '#6f7f95', '#9a6b8a', '#5f8a6a', '#b0704f', '#3f6f78'];
 /** Primer color de la paleta que todavía no se usa. */
 export const colorLibre = usados => PALETA.find(c => !usados.includes(c)) || PALETA[usados.length % PALETA.length];

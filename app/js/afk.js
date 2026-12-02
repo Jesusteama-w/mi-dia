@@ -21,7 +21,7 @@ function slideDia(s) {
     return `<div class="a-row ${cls}"><span>${b.start}</span><span>${ui.esc(b.title)}</span><span>${b === cur ? 'AHORA' : b.done ? '✓' : ''}</span></div>`; }).join('')}</div>`;
 }
 function slideAlarmas(s) {
-  const m = ui.nowMin(), list = [...s.alarms].filter(a => a.on).sort((a, b) => ui.toMin(a.time) - ui.toMin(b.time));
+  const m = ui.nowMin(), list = [...s.alarms].filter(a => a.on && ui.esDeHoy(a)).sort((a, b) => ui.toMin(a.time) - ui.toMin(b.time));
   const next = list.find(a => ui.toMin(a.time) > m);
   return `<h2>Alarmas de hoy</h2><div class="a-rows">${list.map(a => `<div class="a-row ${ui.toMin(a.time) <= m ? 'past' : a === next ? 'now' : ''}">
     <span>${a.time}</span><span>${ui.esc(a.title)}</span><span class="tag">${a.kind === 'despertador' ? 'despertador' : 'aviso'} · ${a.device}${a.spotify ? ' · spotify' : ''}</span></div>`).join('')}</div>`;

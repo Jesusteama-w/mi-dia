@@ -1,6 +1,6 @@
 // Avisos de alarma en este dispositivo: un papel con la alarma, un sonido suave y (si lo permitiste) la notificación del sistema.
 // El despertador NO suena acá: sale solo del celu (app nativa, más adelante).
-import { iso, esc, nowMin, toMin } from './ui.js';
+import { iso, esc, nowMin, toMin, esDeHoy } from './ui.js';
 
 const DEV_KEY = 'mi-dia-dispositivo', FIRED_KEY = 'mi-dia-avisos';
 const GRACE = 2;                                   // minutos de margen por si la compu estaba ocupada
@@ -52,10 +52,11 @@ export function startAvisos(store) {
   const check = () => {
     const s = store.get(), dev = dispositivo(), m = nowMin(), done = fired().ids;
     for (const a of s.alarms || []) {
-      if (!a.on || a.kind === 'despertador' || done.includes(a.id)) continue;
+      const marca = `${a.id}@${a.time}`;            // si le cambiás la hora, vuelve a avisar
+      if (!a.on || a.kind === 'despertador' || !esDeHoy(a) || done.includes(marca)) continue;
       if (!(a.device === 'ambos' || a.device === dev)) continue;
       const diff = m - toMin(a.time);
-      if (diff >= 0 && diff <= GRACE) { markFired(a.id); mostrarAviso(a, s.musica?.devocionalAlbum); }
+      if (diff >= 0 && diff <= GRACE) { markFired(marca); mostrarAviso(a, s.musica?.devocionalAlbum); }
     }
   };
   check();
